@@ -11,6 +11,7 @@ const el = {
   vazio: document.querySelector('#pacientes-vazio'),
   sucesso: document.querySelector('#pacientes-sucesso'),
   linhas: document.querySelector('#pacientes-linhas'),
+  titulo: document.querySelector('#titulo-pacientes'),
 };
 
 function celula(texto, classe = '') {
@@ -78,6 +79,11 @@ export const pacienteView = {
 
   limparForm() {
     el.form.reset();
+  },
+
+  // a linha que tinha o foco sumiu, então mando o foco pro título da seção
+  focarTitulo() {
+    el.titulo.focus();
   },
 
   // --- Eventos: a view avisa; quem decide o que fazer é o main.js ---

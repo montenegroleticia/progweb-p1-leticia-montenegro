@@ -11,6 +11,7 @@ const el = {
   vazio: document.querySelector('#consultas-vazio'),
   sucesso: document.querySelector('#consultas-sucesso'),
   linhas: document.querySelector('#consultas-linhas'),
+  titulo: document.querySelector('#titulo-consultas'),
 };
 
 const dataHoraBR = new Intl.DateTimeFormat('pt-BR', { dateStyle: 'short', timeStyle: 'short' });
@@ -121,6 +122,10 @@ export const consultaView = {
 
   limparForm() {
     el.form.reset();
+  },
+
+  focarTitulo() {
+    el.titulo.focus();
   },
 
   aoEnviar(fn) {
