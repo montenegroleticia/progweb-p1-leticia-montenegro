@@ -11,6 +11,7 @@ const el = {
   vazio: document.querySelector('#pacientes-vazio'),
   sucesso: document.querySelector('#pacientes-sucesso'),
   linhas: document.querySelector('#pacientes-linhas'),
+  titulo: document.querySelector('#titulo-pacientes'),
 };
 
 function celula(texto, classe = '') {
@@ -20,10 +21,11 @@ function celula(texto, classe = '') {
   return td;
 }
 
-function botao(texto, acao, id, classe) {
+function botao(texto, acao, id, classe, rotulo) {
   const b = document.createElement('button');
   b.type = 'button';
   b.textContent = texto;
+  b.setAttribute('aria-label', rotulo); // pro leitor de tela falar de quem é o botão
   b.className = `btn btn-sm ${classe}`;
   b.dataset.acao = acao; // vira data-acao="editar" no HTML
   b.dataset.id = id;
@@ -36,8 +38,8 @@ function linha(paciente, editandoId) {
 
   const acoes = celula('', 'text-end text-nowrap');
   acoes.append(
-    botao('Editar', 'editar', paciente.id, 'btn-outline-primary me-1'),
-    botao('Remover', 'remover', paciente.id, 'btn-outline-danger'),
+    botao('Editar', 'editar', paciente.id, 'btn-outline-primary me-1', `Editar ${paciente.nome}`),
+    botao('Remover', 'remover', paciente.id, 'btn-outline-danger', `Remover ${paciente.nome}`),
   );
 
   tr.append(
@@ -77,6 +79,11 @@ export const pacienteView = {
 
   limparForm() {
     el.form.reset();
+  },
+
+  // a linha que tinha o foco sumiu, então mando o foco pro título da seção
+  focarTitulo() {
+    el.titulo.focus();
   },
 
   // --- Eventos: a view avisa; quem decide o que fazer é o main.js ---

@@ -66,6 +66,7 @@ async function removerPaciente(id) {
     aviso.sucesso('Paciente removido.');
     if (pacientes.get().editandoId === id) cancelarEdicaoPaciente();
     await carregarPacientes();
+    pacienteView.focarTitulo();
   } catch (e) {
     aviso.erro(e.message); // ex.: 409 "Paciente possui consultas…"
   }
@@ -142,6 +143,7 @@ async function removerConsulta(id) {
     aviso.sucesso('Consulta removida.');
     if (consultas.get().editandoId === id) cancelarEdicaoConsulta();
     await carregarConsultas();
+    consultaView.focarTitulo();
   } catch (e) {
     aviso.erro(e.message);
   }

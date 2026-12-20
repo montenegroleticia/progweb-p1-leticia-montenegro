@@ -11,6 +11,7 @@ const el = {
   vazio: document.querySelector('#consultas-vazio'),
   sucesso: document.querySelector('#consultas-sucesso'),
   linhas: document.querySelector('#consultas-linhas'),
+  titulo: document.querySelector('#titulo-consultas'),
 };
 
 const dataHoraBR = new Intl.DateTimeFormat('pt-BR', { dateStyle: 'short', timeStyle: 'short' });
@@ -30,10 +31,11 @@ function celula(texto, classe = '') {
   return td;
 }
 
-function botao(texto, acao, id, classe) {
+function botao(texto, acao, id, classe, rotulo) {
   const b = document.createElement('button');
   b.type = 'button';
   b.textContent = texto;
+  b.setAttribute('aria-label', rotulo);
   b.className = `btn btn-sm ${classe}`;
   b.dataset.acao = acao;
   b.dataset.id = id;
@@ -59,19 +61,21 @@ function linha(consulta, editandoId) {
 
   const paciente = nomeDoPaciente.get(consulta.pacienteId) ?? `paciente #${consulta.pacienteId}`;
 
+  const quando = formatarDataHora(consulta.dataHora);
+
   const situacao = celula('');
   situacao.append(selo(consulta.status));
 
   const acoes = celula('', 'text-end text-nowrap');
   acoes.append(
-    botao('Editar', 'editar', consulta.id, 'btn-outline-primary me-1'),
-    botao('Remover', 'remover', consulta.id, 'btn-outline-danger'),
+    botao('Editar', 'editar', consulta.id, 'btn-outline-primary me-1', `Editar consulta de ${paciente} em ${quando}`),
+    botao('Remover', 'remover', consulta.id, 'btn-outline-danger', `Remover consulta de ${paciente} em ${quando}`),
   );
 
   tr.append(
     celula(consulta.id),
     celula(paciente),
-    celula(formatarDataHora(consulta.dataHora), 'numero text-nowrap'),
+    celula(quando, 'numero text-nowrap'),
     celula(consulta.motivo),
     situacao,
     acoes,
@@ -118,6 +122,10 @@ export const consultaView = {
 
   limparForm() {
     el.form.reset();
+  },
+
+  focarTitulo() {
+    el.titulo.focus();
   },
 
   aoEnviar(fn) {
