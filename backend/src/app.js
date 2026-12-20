@@ -10,7 +10,7 @@ const app = express();
 // --- Middleware global (antes das rotas) ---
 // Em produção, a origem do front vem da variável CORS_ORIGIN.
 const origens = (process.env.CORS_ORIGIN
-  ?? 'http://localhost:5500,http://127.0.0.1:5500').split(',');
+  ?? 'http://localhost:5500,http://127.0.0.1:5500,http://localhost:5173').split(',');
 app.use(cors({ origin: origens }));
 app.use(express.json()); // lê o body JSON para req.body
 app.use(logger);         // loga toda requisição
