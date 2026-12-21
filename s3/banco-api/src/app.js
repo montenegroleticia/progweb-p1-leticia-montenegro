@@ -9,7 +9,7 @@ const app = express();
 
 // --- Middleware global (antes das rotas) ---
 app.use(cors({           // S4: libera só as origens do nosso front
-  origin: ['http://localhost:5500', 'http://127.0.0.1:5500'],
+  origin: ['http://localhost:5500', 'http://127.0.0.1:5500', 'http://localhost:5173'],
 }));
 app.use(express.json()); // lê o body JSON para req.body
 app.use(logger);         // loga toda requisição
